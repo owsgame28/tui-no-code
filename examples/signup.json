@@ -1,0 +1,22 @@
+{
+  "title": "Sign up",
+  "state": {"name": "", "password": "", "plan": "Community", "seats": 5, "agree": false, "team": []},
+  "start": "form",
+  "screens": {
+    "form": {"type": "column", "children": [
+      {"type": "input", "label": "Name", "bind": "name", "required": true, "placeholder": "Your name"},
+      {"type": "password", "label": "Password", "bind": "password", "required": true},
+      {"type": "radio", "label": "Plan", "bind": "plan", "options": ["Community", "Premium"]},
+      {"type": "slider", "label": "Seats", "bind": "seats", "min": 1, "max": 50, "step": 1, "visible": "plan == Premium"},
+      {"type": "multiselect", "label": "Modules", "bind": "team", "options": ["CRM", "Billing", "Reports"]},
+      {"type": "checkbox", "label": "I accept the terms", "bind": "agree"},
+      {"type": "button", "label": "Create account", "disabled": "!agree",
+       "on": {"press": [{"validate": true}, {"goto": "done"}]}}
+    ]},
+    "done": {"type": "box", "label": "Welcome", "children": [
+      {"type": "text", "text": "Account for {{name}} on the {{plan}} plan."},
+      {"type": "button", "label": "Back", "on": {"press": [{"goto": "form"}]}},
+      {"type": "button", "label": "Finish", "on": {"press": [{"quit": true}]}}
+    ]}
+  }
+}

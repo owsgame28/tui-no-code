@@ -1,0 +1,21 @@
+{
+  "title": "Tenant dashboard",
+  "state": {"used": 40, "draft": "", "tenants": [["acme", "Premium"], ["globex", "Community"]]},
+  "view": {"type": "tabs", "label": "Section", "options": ["Overview", "Tenants"], "children": [
+    {"type": "column", "children": [
+      {"type": "alert", "variant": "success", "text": "All services are healthy"},
+      {"type": "text", "text": "Quota used: {{used}}%"},
+      {"type": "progress", "bind": "used"},
+      {"type": "row", "children": [
+        {"type": "button", "label": "+10", "disabled": "used > 99", "on": {"press": [{"add": "used", "value": 10}]}},
+        {"type": "button", "label": "Reset", "on": {"press": [{"set": "used", "value": 0}]}}
+      ]}
+    ]},
+    {"type": "column", "children": [
+      {"type": "datatable", "label": "Tenants", "bind": "tenants", "columns": ["Name", "Plan"]},
+      {"type": "input", "label": "New tenant", "bind": "draft"},
+      {"type": "button", "label": "Add", "on": {"press": [
+        {"append": "tenants", "value": "{{draft}}", "if": "draft"}, {"clear": "draft"}]}}
+    ]}
+  ]}
+}
